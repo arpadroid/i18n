@@ -39,8 +39,8 @@
     },
     "homepage": "https://github.com/arpadroid/i18n#readme",
     "devDependencies": {
-        "glob": "^13.0.0",
-        "@babel/preset-env": "^8.0.2"
+        "@babel/preset-env": "^8.1.5",
+        "glob": "^13.0.7"
     },
     "peerDependencies": {
         "@arpadroid/module": "file:../module",

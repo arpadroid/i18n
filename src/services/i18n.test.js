@@ -19,6 +19,16 @@ describe('I18n', () => {
         expect(localeOptions).toEqual(DEFAULT_LANGUAGE_OPTIONS);
     });
 
+    it('uses the configured payload when fetch is unavailable', async () => {
+        const originalFetch = globalThis.fetch;
+        Reflect.deleteProperty(globalThis, 'fetch');
+        try {
+            await expect(i18n.fetchLanguage('en')).resolves.toEqual(DEFAULT_LANGUAGE);
+        } finally {
+            globalThis.fetch = originalFetch;
+        }
+    });
+
     it('changes locale to spanish and receives expected values', async () => {
         expect(I18n.getText('i18n.testComponent.title')).toEqual('Test Component');
         // @ts-expect-error

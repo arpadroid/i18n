@@ -232,7 +232,8 @@ class I18n {
      */
     fetchLanguage(locale) {
         const url = (this._config?.path || '') + `/${locale}.json`;
-        return fetch(url)
+        return Promise.resolve()
+            .then(() => fetch(url))
             .then(response => response.json())
             .then(payload => {
                 this.handleFetchPayload(locale, payload);

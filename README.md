@@ -1,10 +1,10 @@
 # README - **_`@arpadroid/i18n`_**
 
-![version](https://img.shields.io/badge/version-1.0.3-lightblue)
+![version](https://img.shields.io/badge/version-1.0.5-lightblue)
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | 🐛 [Issues](https://github.com/arpadroid/i18n/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | � [Changelog](CHANGELOG.md) | �🐛 [Issues](https://github.com/arpadroid/i18n/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 > Browser-focused internationalization for JavaScript and web components. The package ships one ESM bundle, TypeScript declarations, and the `<i18n-text>` custom element manifest.
 
@@ -24,7 +24,7 @@ npm install @arpadroid/i18n @arpadroid/tools
 
 Node.js 22.22 or newer and npm 10.9.3 or newer are supported. Runtime use requires a browser with `window`, `fetch`, `HTMLElement`, and custom elements.
 
-`@arpadroid/tools` is a peer dependency used by the exported runtime. `@arpadroid/tools-iso` and `@arpadroid/module` are also currently declared peers for the build ecosystem.
+`@arpadroid/tools` and `@arpadroid/tools-iso` are publishable peer dependencies used by the exported runtime. `@arpadroid/module` is development-only and is not installed for package consumers.
 
 ## 🚀 Quick Start
 

@@ -1,7 +1,6 @@
-import '@arpadroid/module/types';
-import I18n from './services/i18n';
+import I18n from './services/i18n.js';
 
-export * from './services/i18n.types';
+export * from './services/i18n.types.js';
 
 declare global {
     interface Window {

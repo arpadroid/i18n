@@ -1,9 +1,8 @@
 /**
- * @typedef {import('./i18n.types').I18nConfigType} I18nConfigType
- * @typedef {import('./i18n.types').LanguagePayloadType} LanguagePayloadType
- * @typedef {import('./i18n.types').LanguageResponseType} LanguageResponseType
- * @typedef {import('./i18n.types').LocaleOptionType} LocaleOptionType
- * @typedef {import('@arpadroid/tools').ObserverType} ObserverType
+ * @typedef {import('./i18n.types.js').I18nConfigType} I18nConfigType
+ * @typedef {import('./i18n.types.js').LanguagePayloadType} LanguagePayloadType
+ * @typedef {import('./i18n.types.js').LanguageResponseType} LanguageResponseType
+ * @typedef {import('./i18n.types.js').LocaleOptionType} LocaleOptionType
  */
 
 import { getPropertyValue, getURLParam, mergeObjects, observerMixin } from '@arpadroid/tools';
@@ -15,7 +14,6 @@ import { DEFAULT_LANGUAGE_OPTIONS, DEFAULT_LOCALE, LANGUAGES_PATH } from '../con
  * It is used to fetch, store and switch the language.
  * It should be used as a singleton.
  * @class
- * @mixes {ObserverType}
  */
 class I18n {
     /** @type {I18n | undefined} */
@@ -53,7 +51,9 @@ class I18n {
     constructor(config = {}) {
         this.payload = undefined;
         I18n._instance = this;
+        /** @type {(signalName: string, value?: unknown) => void} */
         this.signal = dummySignal;
+        /** @type {(signalName: string, callback: (value: unknown) => void) => (() => void)} */
         this.on = dummyListener;
         observerMixin(this);
         this._config = {};

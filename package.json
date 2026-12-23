@@ -1,26 +1,50 @@
 {
     "name": "@arpadroid/i18n",
-    "version": "1.0.3",
-    "description": "Internationalization module",
+    "version": "1.0.4",
+    "description": "Reactive internationalization for JavaScript and web components",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./dist/arpadroid-i18n.js"
         }
     },
+    "main": "./dist/arpadroid-i18n.js",
     "types": "./dist/@types/types.compiled.d.ts",
+    "customElements": "./custom-elements.json",
     "type": "module",
+    "sideEffects": true,
+    "files": [
+        "dist/arpadroid-i18n.js",
+        "dist/@types/types.compiled.d.ts",
+        "dist/@types/types.d.ts",
+        "dist/@types/index.d.ts",
+        "dist/@types/index.d.ts.map",
+        "dist/@types/services/i18n.d.ts",
+        "dist/@types/services/i18n.d.ts.map",
+        "dist/@types/services/i18n.types.d.ts",
+        "dist/@types/services/i18nTool.d.ts",
+        "dist/@types/services/i18nTool.d.ts.map",
+        "dist/@types/components/i18nText/i18nText.d.ts",
+        "dist/@types/components/i18nText/i18nText.d.ts.map",
+        "src/arpadroid.config.js",
+        "custom-elements.json",
+        "README.md",
+        "LICENSE"
+    ],
     "scripts": {
         "watch": "arpadroid-build --watch",
         "build": "arpadroid-build --minify",
         "dev": "arpadroid-build --watch --storybook",
+        "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "test:jest": "../module/node_modules/.bin/jest",
         "clean": "arpadroid-clean",
         "clean:build": "npm run clean && npm install",
         "check:types": "arpadroid-check-types",
-        "initialize": "arpadroid-initialize"
+        "initialize": "arpadroid-initialize",
+        "prepublishOnly": "npm run build && npm run check:types && npm run lint && npm test"
     },
     "repository": {
         "type": "git",
@@ -30,7 +54,8 @@
         "i18n",
         "internationalization",
         "l10n",
-        "localization"
+        "localization",
+        "web-components"
     ],
     "author": "Andres Vaquero @arpadroid <web.andresvaquero@gmail.com>",
     "license": "MIT",
@@ -38,13 +63,20 @@
         "url": "https://github.com/arpadroid/i18n/issues"
     },
     "homepage": "https://github.com/arpadroid/i18n#readme",
+    "engines": {
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "devDependencies": {
         "@babel/preset-env": "^8.1.5",
         "glob": "^15.0.8"
     },
     "peerDependencies": {
         "@arpadroid/module": "file:../module",
-        "@arpadroid/tools": "file:../tools",
-        "@arpadroid/tools-iso": "file:../tools-iso"
+        "@arpadroid/tools": "^0.1.0",
+        "@arpadroid/tools-iso": "^0.0.3"
     }
 }

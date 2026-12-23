@@ -7,7 +7,7 @@ import I18n from '../../services/i18n.js';
 class I18nText extends HTMLElement {
     constructor() {
         super();
-        /** @type {import('@arpadroid/tools').ObserverType} */
+        /** @type {I18n} */
         this.i18n = I18n.getInstance();
         this.update = this.update.bind(this);
         this.i18n.on?.('locale', this.update);

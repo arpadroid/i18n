@@ -1,4 +1,4 @@
-import I18n from './i18n';
+import I18n from './i18n.js';
 
 export type LanguagePayloadType = Record<string, unknown> & {
     common?: Record<string, unknown>;

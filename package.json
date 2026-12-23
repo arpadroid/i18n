@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/i18n",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "description": "Reactive internationalization for JavaScript and web components",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -78,6 +78,6 @@
     },
     "peerDependencies": {
         "@arpadroid/tools": "^0.1.0",
-        "@arpadroid/tools-iso": "^0.0.3"
+        "@arpadroid/tools-iso": ">=0.0.3 <0.1.0"
     }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.8 - 2026-12-24
+
+### Fixed
+
+- Allow `@arpadroid/tools-iso` versions from `0.0.3` through the end of the `0.0.x` line.
+
+## 1.0.7 - 2026-12-24
+
+- Updated package metadata and consumer declarations.
+
 ## 1.0.6
 
 - Include the common English locale source required by downstream package builds.

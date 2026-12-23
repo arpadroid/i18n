@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/i18n",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "Reactive internationalization for JavaScript and web components",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -27,8 +27,7 @@
         "dist/@types/services/i18nTool.d.ts.map",
         "dist/@types/components/i18nText/i18nText.d.ts",
         "dist/@types/components/i18nText/i18nText.d.ts.map",
-        "src/arpadroid.config.js",
-        "src/lang/common.en.json",
+        "src",
         "custom-elements.json",
         "README.md",
         "CHANGELOG.md",

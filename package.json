@@ -74,10 +74,10 @@
     "devDependencies": {
         "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5",
-        "glob": "^15.0.8"
+        "glob": "^15.0.10"
     },
     "peerDependencies": {
-        "@arpadroid/tools": "^0.1.0",
-        "@arpadroid/tools-iso": ">=0.0.3 <0.1.0"
+        "@arpadroid/tools": "^0.1.2",
+        "@arpadroid/tools-iso": "^0.0.4"
     }
 }

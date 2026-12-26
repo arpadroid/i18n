@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-25
+
+### Changed
+
+- Aligned this package and its `@arpadroid` dependency requirements with the coordinated `1.1.0` release.
+
 ## 1.0.8 - 2026-12-24
 
 ### Fixed

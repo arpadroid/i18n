@@ -79,6 +79,7 @@
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
+        "@babel/core": "^8.1.9",
         "@babel/preset-env": "^8.1.5",
         "glob": "^15.0.16"
     },

@@ -31,9 +31,21 @@ class I18n {
         return window.i18nInstance;
     }
 
+    getDefaultPath() {
+        let path = LANGUAGES_PATH;
+        const i18nLink = document.getElementById('i18n-link');
+        const href = i18nLink?.getAttribute('href');
+        if (i18nLink && href) {
+            const parts = href.split('/');
+            parts.pop();
+            path = parts.join('/');
+        }
+        return path;
+    }
+
     /** @property {I18nConfigType} _defaultConfig - The default config. */
     _defaultConfig = {
-        path: LANGUAGES_PATH,
+        path: this.getDefaultPath(),
         defaultLocale: DEFAULT_LOCALE,
         locale: DEFAULT_LOCALE,
         payload: undefined,
@@ -231,7 +243,9 @@ class I18n {
      * @returns {LanguageResponseType}
      */
     fetchLanguage(locale) {
-        const url = (this._config?.path || '') + `/${locale}.json`;
+        let path = this._config?.path;
+        if (path?.endsWith('/')) path = path.slice(0, -1);
+        const url = (path || '') + `/${locale}.json`;
         return Promise.resolve()
             .then(() => fetch(url))
             .then(response => response.json())

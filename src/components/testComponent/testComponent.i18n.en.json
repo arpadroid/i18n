@@ -1,6 +1,7 @@
 {
     "testComponent": {
         "title": "Test Component",
-        "description": "This is a test component"
+        "description": "This is a test component",
+        "lblReplacements": "Replacements {replacement1} - {replacement2} - {replacement3}"
     }
 }

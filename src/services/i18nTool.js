@@ -44,15 +44,13 @@ export function isI18nKey(string) {
  */
 export function renderI18n(key, replacements = {}, attributes = {}) {
     const name = key.split('.').pop();
-    return I18n.getText(key)
-        ? html`<i18n-text key="${key}" zone="i18n-${name}" ${attrString(attributes)}>
-              ${mapHTML(
-                  Object.keys(replacements),
-                  (/** @type {string} */ key) =>
-                      html`<i18n-replace name="${key}">${replacements[key]}</i18n-replace>`
-              )}
-          </i18n-text>`
-        : '';
+    return html`<i18n-text key="${key}" zone="i18n-${name}" ${attrString(attributes)}>
+        ${mapHTML(
+            Object.keys(replacements),
+            (/** @type {string} */ key) =>
+                html`<i18n-replace name="${key}">${replacements[key]}</i18n-replace>`
+        )}
+    </i18n-text>`;
 }
 
 /**

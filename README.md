@@ -4,9 +4,27 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | � [Changelog](CHANGELOG.md) | �🐛 [Issues](https://github.com/arpadroid/i18n/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/i18n/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 > Browser-focused internationalization for JavaScript and web components. The package ships one ESM bundle, TypeScript declarations, and the `<i18n-text>` custom element manifest.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Features](#-features)
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Change Locale](#-change-locale)
+- [Replacement Content](#-replacement-content)
+- [API Reference](#-api-reference)
+- [Subpath Export](#-subpath-export)
+- [Module Format and Types](#-module-format-and-types)
+- [Development](#-development)
+- [Migration](#-migration)
+- [Contributing](#contributing)
+- [License](#-license)
+
+</details>
 
 ## ✨ Features
 
@@ -59,8 +77,7 @@ console.log(I18n.getText('greeting', { name: 'Jane' }));
 ```
 
 ```html
-<i18n-text key="navigation.home"></i18n-text>
-<i18n-text key="greeting" replacements="name::John"></i18n-text>
+<i18n-text key="navigation.home"></i18n-text> <i18n-text key="greeting" replacements="name::John"></i18n-text>
 ```
 
 Importing the root entry registers the `i18n-text` custom element, so the package has an intentional registration side effect.
@@ -190,4 +207,3 @@ Version 1.0.3 does not document additional breaking migration steps. Consumers s
 ## 📄 License
 
 MIT License - see [LICENSE](LICENSE) for details.
-

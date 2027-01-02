@@ -48,7 +48,7 @@ export function renderI18n(key, replacements = {}, attributes = {}) {
         ${mapHTML(
             Object.keys(replacements),
             (/** @type {string} */ key) =>
-                html`<i18n-replace name="${key}">${replacements[key]}</i18n-replace>`
+                html`<i18n-replace token="${key}">${replacements[key]}</i18n-replace>`
         )}
     </i18n-text>`;
 }

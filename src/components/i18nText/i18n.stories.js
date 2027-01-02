@@ -63,15 +63,15 @@ export const HTMLReplacements = {
     },
     render: args =>
         html`<i18n-text ${attrString(args)}>
-            <i18n-replace name="replacement1">
+            <i18n-replace token="replacement1">
                 <strong class="replacement1">Rep 1</strong>
             </i18n-replace>
 
-            <i18n-replace name="replacement2">
+            <i18n-replace token="replacement2">
                 <strong class="replacement2">Rep 2</strong>
             </i18n-replace>
 
-            <i18n-replace name="replacement3">
+            <i18n-replace token="replacement3">
                 <strong class="replacement3">Rep 3</strong>
             </i18n-replace>
         </i18n-text>`,

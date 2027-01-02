@@ -4,7 +4,7 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/i18n/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/i18n) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/i18n/issues)
 
 > Browser-focused internationalization for JavaScript and web components. The package ships one ESM bundle, TypeScript declarations, and the `<i18n-text>` custom element manifest.
 
@@ -14,171 +14,257 @@
 - [Features](#-features)
 - [Installation](#-installation)
 - [Quick Start](#-quick-start)
-- [Change Locale](#-change-locale)
-- [Replacement Content](#-replacement-content)
-- [API Reference](#-api-reference)
-- [Subpath Export](#-subpath-export)
-- [Module Format and Types](#-module-format-and-types)
+- [Replacements](#-replacements)
+- [Configuration](#-configuration)
+- [JavaScript Lookups](#-javascript-lookups)
+- [Events](#-events)
+- [Arpadroid Build Integration](#-arpadroid-build-integration)
+- [API Summary](#-api-summary)
 - [Development](#-development)
-- [Migration](#-migration)
-- [Contributing](#contributing)
 - [License](#-license)
 
 </details>
 
 ## ✨ Features
 
-🌐 **Reactive locale switching** - Update subscribed `<i18n-text>` elements after a language change<br>
-🧩 **Web component rendering** - Translate declarative `<i18n-text>` elements and rich replacement nodes<br>
-🔀 **Dot-path lookups** - Read nested values from JSON language payloads<br>
-📦 **ESM package** - Root exports for `I18n`, `I18nText`, and the `I18nTool` helpers<br>
-🎯 **Type declarations** - Includes the public configuration, payload, locale, and service types
+🌐 **Update every translation with one call** - Change the locale once and all subscribed `<i18n-text>` elements refresh automatically<br>
+🧩 **Translate UI declaratively** - Use a native web component with no framework adapter required<br>
+🔀 **Keep language files organized** - Access nested JSON values through simple dot-path keys<br>
+📝 **Replace values or rich content** - Interpolate plain text or insert trusted HTML into translations<br>
+📦 **Collate translations at build time** - The compiler combines feature and dependency locale files into one payload per language<br>
+🎯 **Built for modern JavaScript** - ESM exports, TypeScript declarations, and a standards-based browser API
 
 ## 📦 Installation
 
 ```bash
-npm install @arpadroid/i18n @arpadroid/tools
+npm install @arpadroid/i18n
 ```
-
-Node.js 22.22 or newer and npm 10.9.3 or newer are supported. Runtime use requires a browser with `window`, `fetch`, `HTMLElement`, and custom elements.
-
-`@arpadroid/tools` and `@arpadroid/tools-iso` are publishable peer dependencies used by the exported runtime. `@arpadroid/module` is development-only and is not installed for package consumers.
 
 ## 🚀 Quick Start
 
-Serve locale files from an HTTP path. For example, `/i18n/en.json`:
+Create one JSON file per locale. For example, `lang/en.json`:
 
 ```json
 {
-    "navigation": {
-        "home": "Home"
-    },
-    "greeting": "Hello {name}!"
+    "demo": {
+        "welcome": "Welcome, {name}!"
+    }
 }
 ```
 
-Initialize the singleton and render translated text:
+And `lang/es.json`:
+
+```json
+{
+    "demo": {
+        "welcome": "Bienvenido, {name}!"
+    }
+}
+```
+
+Import the package, create the singleton, and use `<i18n-text>`:
+
+```html
+<!doctype html>
+<html>
+    <head>
+        <link
+            id="i18n-link"
+            rel="preload"
+            href="lang/en.json"
+            as="fetch"
+            type="application/json"
+            crossorigin
+        />
+        <script type="module">
+            import { I18n } from '@arpadroid/i18n';
+            const i18n = I18n.getInstance();
+            window.changeLanguage = () => i18n.setLocale('es');
+        </script>
+    </head>
+    <body>
+        <i18n-text key="demo.welcome">
+            <i18n-replace token="name">John</i18n-replace>
+        </i18n-text>
+        <button onclick="changeLanguage()">Español</button>
+    </body>
+</html>
+```
+
+Importing the package registers `<i18n-text>`. The first `I18n.getInstance()` loads the English payload automatically, and subscribed elements rerender when the locale changes.
+
+The link with `id="i18n-link"` has two purposes. The browser preload starts fetching the default locale early, while `I18n` reads its `href` to infer the base directory for all translation files. Given `href="lang/en.json"`, locale files are loaded from `lang/en.json`, `lang/es.json`, and so on. The final filename is ignored; only the directory portion is used as the base path.
+
+The link is optional. Without it, the default base directory is `i18n/`, so the initial request is `i18n/en.json`. Applications that do not want to use a preload link can configure the same base directory explicitly:
+
+```javascript
+const i18n = I18n.getInstance({ path: 'lang' });
+```
+
+## 🧩 Replacements
+
+Use comma-separated attribute replacements for plain text:
+
+```html
+<i18n-text key="demo.welcome" replacements="name::Jane"></i18n-text>
+```
+
+Use `<i18n-replace>` when replacement content must contain markup. Its `token` attribute identifies the placeholder in the translated string:
+
+```html
+<i18n-text key="demo.welcome">
+    <i18n-replace token="name"><strong>Jane</strong></i18n-replace>
+</i18n-text>
+```
+
+The final content is rendered with `innerHTML`. Only use trusted replacement content.
+
+## ⚙️ Configuration
+
+Configuration is only needed when the defaults do not fit your application:
 
 ```javascript
 import { I18n } from '@arpadroid/i18n';
 
 const i18n = I18n.getInstance({
-    path: '/i18n',
+    path: '/assets/lang',
     locale: 'en',
     localeOptions: [
         { label: 'English', value: 'en' },
         { label: 'Spanish', value: 'es' }
-    ]
+    ],
+    urlParam: 'language'
 });
 
 await i18n.initialize();
-
-console.log(I18n.getText('greeting', { name: 'Jane' }));
 ```
 
-```html
-<i18n-text key="navigation.home"></i18n-text> <i18n-text key="greeting" replacements="name::John"></i18n-text>
-```
+Pass configuration on the first `getInstance()` call. Later calls return the existing singleton without replacing its configuration. Configure the singleton before rendering `<i18n-text>` elements when you need a custom path.
 
-Importing the root entry registers the `i18n-text` custom element, so the package has an intentional registration side effect.
-
-## 🔄 Change Locale
+To validate a locale through `localeOptions`, use `changeLocale()`:
 
 ```javascript
-const i18n = I18n.getInstance();
-
-await i18n.changeLocale('es');
-console.log(i18n.getLocale());
+if (i18n.supportsLocale('es')) {
+    await i18n.changeLocale('es');
+}
 ```
 
-Subscribe directly to locale signals when other browser UI needs to react:
+`setLocale('es')` skips that validation. Locale files are requested as `${path}/${locale}.json` and locale values are case-sensitive.
+
+A bundled payload can be supplied as a fallback:
 
 ```javascript
-const unsubscribe = i18n.on('locale', ({ locale, payload }) => {
-    console.log(locale, payload);
+import english from './locales/en.json' with { type: 'json' };
+
+const i18n = I18n.getInstance({
+    path: '/assets/lang',
+    payload: english
+});
+```
+
+Fetch failures switch back to English and use the configured fallback payload. If no fallback exists, the payload becomes undefined; an awaited `initialize()` normalizes a failed initial request to an empty object.
+
+## 🔎 JavaScript Lookups
+
+Use the static methods for one-time reads:
+
+```javascript
+import { I18n } from '@arpadroid/i18n';
+
+const title = I18n.getText('demo.welcome', { name: 'Jane' });
+const section = I18n.getPayload('demo');
+```
+
+These values do not update automatically. For visible UI, prefer `<i18n-text>`.
+
+## 🔔 Events
+
+Subscribe when other application state must react to a locale change:
+
+```javascript
+const unsubscribe = i18n.on('locale', ({ locale }) => {
+    document.documentElement.lang = locale;
 });
 
 unsubscribe();
 ```
 
-Locale files are fetched as `${path}/${locale}.json`. Failed fetches leave the service on its default payload and locale.
+## 🌍 Arpadroid Build Integration
 
-## 🧩 Replacement Content
+Applications built with `@arpadroid/module` do not need one large locale file maintained by hand. Keep each translation next to the feature that owns it using the `*.i18n.<locale>.json` pattern:
 
-Text replacements can be supplied through the `replacements` attribute:
+```text
+src/components/searchBox/
+├── searchBox.i18n.en.json
+└── searchBox.i18n.es.json
+```
+
+During the build, the compiler:
+
+1. Finds locale files recursively under the application's `src/` directory.
+2. Finds the same files in the application's Arpadroid dependencies.
+3. Groups every file by locale and package namespace.
+4. Deep-merges files belonging to the same package and writes one aggregate for each language to `src/i18n/<locale>.json`.
+5. Copies the generated aggregates to `dist/i18n/` for runtime use.
+
+For example, a `lists` package with this English source:
+
+```json
+{
+    "searchBox": {
+        "placeholder": "Search lists"
+    }
+}
+```
+
+contributes the namespace `lists` to the generated payload:
+
+```json
+{
+    "lists": {
+        "searchBox": {
+            "placeholder": "Search lists"
+        }
+    }
+}
+```
+
+The translation is then available through the package-prefixed key:
 
 ```html
-<i18n-text key="greeting" replacements="name::John"></i18n-text>
+<i18n-text key="lists.searchBox.placeholder"></i18n-text>
 ```
-
-Rich replacement nodes are supported with child `<i18n-replace>` elements:
-
-```html
-<i18n-text key="greeting">
-    <i18n-replace name="name"><strong>Jane</strong></i18n-replace>
-</i18n-text>
-```
-
-## 📖 API Reference
-
-### `I18n`
 
 ```javascript
-I18n.getInstance(config);
-I18n.getText(path, replacements, payload);
-I18n.get(path, includeCommon);
-I18n.getPayload(path, payload);
-I18n.setText(key, element, replacements);
+I18n.getText('lists.searchBox.placeholder');
 ```
 
-The instance exposes `initialize()`, `changeLocale(locale)`, `setLocale(locale)`, `getLocale()`, `supportsLocale(locale)`, `getLocaleOptions()`, `setPath(path)`, and `on('locale', callback)`.
+This gives each package ownership of its translations while the application still fetches only one JSON file per locale. Keep keys distinct within a package: when source files define the same leaf key, a later merge can overwrite the earlier value.
 
-### Configuration
+## 📖 API Summary
 
-```typescript
-type I18nConfigType = {
-    payload?: Record<string, unknown>;
-    locale?: string;
-    defaultLocale?: string;
-    path?: string;
-    localeOptions?: Array<{ label: string; value: string }>;
-    urlParam?: string;
-    context?: Record<string, unknown>;
-};
-```
+- `I18n.getInstance(config)` creates or returns the browser-wide singleton.
+- `I18n.getText(path, replacements)` returns translated text.
+- `I18n.getPayload(path)` returns a nested value from the current payload.
+- `initialize()` loads the default locale.
+- `changeLocale(locale)` validates and loads a configured locale.
+- `setLocale(locale)` loads a locale without option validation.
+- `supportsLocale(locale)` checks the configured locale options.
+- `getLocale()` returns the effective locale from the URL, storage, or configuration.
+- `setPath(path)` changes the locale directory and reloads English.
+- `on('locale', callback)` subscribes to locale changes and returns an unsubscribe function.
 
-The default path is `i18n/`, the default locale is `en`, and the URL parameter defaults to `language`. A supplied `payload` avoids the initial fetch.
+`I18nTool` remains available from the package root for code that parses translation tokens or creates Arpadroid element markup.
 
-### `I18nTool`
+## 🎯 Module Format
 
-Utility functions are exposed through the `I18nTool` namespace:
+This is an ESM-only, browser-only package. The runtime uses `window`, `localStorage`, and `fetch`, so browser initialization must not run during server-side rendering or static build-time evaluation.
 
-```javascript
-import { I18nTool } from '@arpadroid/i18n';
-
-I18nTool.parseI18nText('Welcome i18n{greeting}', 'text');
-I18nTool.isI18nKey('navigation.home');
-I18nTool.renderI18n('greeting', { name: 'Jane' });
-I18nTool.arpaElementI18n(element, 'title');
-```
-
-## 🔌 Subpath Export
-
-Build tooling can load the package-specific Arpadroid build configuration from the documented subpath:
+A separate subpath provides the package build configuration:
 
 ```javascript
 import config from '@arpadroid/i18n/arpadroid.config';
-
-console.log(config.buildTypes);
 ```
-
-No separate CSS, CLI, or asset export is provided. Applications supply and serve their own locale JSON files.
-
-## 🎯 Module Format and Types
-
-The package is ESM-only (`"type": "module"`). The root import, `main`, TypeScript `types`, and `exports.types` target shipped files under `dist/`.
-
-The public declarations include `I18nConfigType`, `LanguagePayloadType`, `LanguageResponseType`, and `LocaleOptionType`.
 
 ## 🧑‍💻 Development
 
@@ -190,19 +276,6 @@ npm run check:types
 npm run lint
 npm test
 ```
-
-`prepublishOnly` runs the build, type-check, lint, and test gates without deleting the installed release environment. Run `npm ci` and `npm run clean` independently before this lifecycle gate. Browser and accessibility behavior is exercised through the Storybook test suite.
-
-## 🔄 Migration
-
-Version 1.0.3 does not document additional breaking migration steps. Consumers should import `I18n`, `I18nText`, and `I18nTool` from the package root and use the documented `./arpadroid.config` subpath for build configuration.
-
-<div id="contributing"></div>
-
-## 🤝 Contributing
-
-1. **[Open an issue](https://github.com/arpadroid/i18n/issues/new)** describing the proposal or bug.
-2. Wait for maintainer feedback before implementing a substantial change.
 
 ## 📄 License
 

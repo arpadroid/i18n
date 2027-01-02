@@ -1,0 +1,6 @@
+{
+    "demo": {
+        "txtWelcome": "Welcome, {name}!",
+        "txtDemo": "Demo text"
+    }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>i18n Demo</title>
+        <link
+            id="i18n-link"
+            rel="preload"
+            href="lang/en.json"
+            as="fetch"
+            type="application/json"
+            crossorigin=""
+        />
+        <script type="module" src="../../dist/arpadroid-i18n.js"></script>
+    </head>
+    <body>
+        <i18n-text key="demo.txtWelcome">
+            <i18n-replace token="name">
+                <strong>John Smith</strong>
+            </i18n-replace>
+        </i18n-text>
+        <script type="module">
+            import { I18n, I18nText } from '../../dist/arpadroid-i18n.js';
+            const i18n = I18n.getInstance();
+            setTimeout(() => {
+                i18n.setLocale('es');
+            }, 4000);
+        </script>
+    </body>
+</html>

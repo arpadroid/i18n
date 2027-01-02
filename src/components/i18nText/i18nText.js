@@ -39,8 +39,8 @@ class I18nText extends HTMLElement {
             /** @type {string[][]} */
             const nodeReplacements = [];
             this.replacementNodes.forEach(node => {
-                const name = node.getAttribute('name');
-                nodeReplacements.push([name || '', node.innerHTML]);
+                const token = node.getAttribute('token');
+                nodeReplacements.push([token || '', node.innerHTML]);
             });
             content = this.doReplacements(content, nodeReplacements);
         }
